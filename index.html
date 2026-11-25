@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f6">
+  <title>블룸 메이크오버 — 나만의 스타일</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gowun+Dodum&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="블룸 홈"><span class="brand-icon">✿</span><span>BLOOM<small>MAKEOVER STUDIO</small></span></a>
+      <div class="top-note"><span class="online-dot"></span> 오늘의 무드 <strong>Soft & Chic</strong></div>
+      <button class="header-reset" id="resetButton" type="button">↺ <span>처음부터</span></button>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow">YOUR STYLE, YOUR RULES</p>
+      <h1>오늘은 어떤 <em>나</em>를<br class="mobile-break"> 만나볼까요?</h1>
+      <p>헤어부터 작은 핀 하나까지, 마음 가는 대로 꾸며봐요.</p>
+    </section>
+
+    <section class="studio" aria-label="나만의 스타일 만들기">
+      <div class="preview-column">
+        <div class="preview-topline"><div><span class="live-mark"></span> MAKEOVER LIVE</div><span class="look-number">LOOK <b>01</b></span></div>
+        <div class="character-stage" id="characterStage">
+          <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div><div class="sparkle sparkle-three">·</div>
+          <div class="halo"></div>
+          <div class="avatar" id="avatar" aria-label="꾸미는 캐릭터">
+            <div class="hair-back hair-layer" id="hairBack"></div>
+            <div class="body-outfit" id="outfitBody"><div class="outfit-detail" id="outfitDetail"></div></div>
+            <div class="hair-lock hair-lock-left" aria-hidden="true"></div>
+            <div class="hair-lock hair-lock-right" aria-hidden="true"></div>
+            <div class="face">
+              <div class="ear ear-left"></div><div class="ear ear-right"></div>
+              <div class="face-shape"></div>
+              <div class="brows" id="brows"><i></i><i></i></div>
+              <div class="eyes"><i class="eye eye-left"><b class="lens"></b><b class="shine"></b></i><i class="eye eye-right"><b class="lens"></b><b class="shine"></b></i></div>
+              <div class="blush blush-left"></div><div class="blush blush-right"></div>
+              <div class="nose"></div><div class="mouth" id="mouth"></div>
+              <div class="freckles" id="freckles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="hair-front hair-layer" id="hairFront"></div>
+            <div class="bang-strands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="hair-accessory" id="hairAccessory" aria-hidden="true"></div>
+          </div>
+          <div class="stage-caption"><span>MY BLOOM LOOK</span><b id="lookCaption">오늘의 첫 번째 룩</b></div>
+        </div>
+        <div class="preview-footer"><span><i class="mini-heart">♥</i> 나만의 스타일을 완성해봐요</span><span class="made-with">BLOOM STUDIO <b>✿</b></span></div>
+      </div>
+
+      <aside class="editor-panel">
+        <div class="editor-heading"><div><p class="eyebrow">THE STYLE BAR</p><h2>나만의 룩 만들기</h2></div><span class="edit-icon">✎</span></div>
+        <div class="tabs" role="tablist" aria-label="꾸미기 메뉴">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="hair">헤어</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="face">페이스</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="fashion">패션</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="detail">디테일</button>
+        </div>
+
+        <div class="editor-scroll">
+          <section class="control-section" data-panel="hair">
+            <div class="section-title"><div><span class="step-label">01</span><h3>헤어 스타일</h3></div><span class="section-note">마음에 드는 스타일을 골라요</span></div>
+            <div class="choice-grid hairstyle-grid" role="group" aria-label="머리 스타일">
+              <button type="button" class="choice-card selected" data-hairstyle="long" aria-pressed="true"><span class="hair-icon long-icon">〰</span><span>롱 웨이브</span></button>
+              <button type="button" class="choice-card" data-hairstyle="bob" aria-pressed="false"><span class="hair-icon bob-icon">◡</span><span>단발</span></button>
+              <button type="button" class="choice-card" data-hairstyle="ponytail" aria-pressed="false"><span class="hair-icon pony-icon">♧</span><span>포니테일</span></button>
+              <button type="button" class="choice-card" data-hairstyle="updo" aria-pressed="false"><span class="hair-icon updo-icon">♧</span><span>로우 번</span></button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">02</span><h3>앞머리 스타일</h3></div><span class="section-note">분위기를 바꿔봐요</span></div>
+            <div class="option-row bangs-options" role="group" aria-label="앞머리 스타일">
+              <button type="button" class="pill-option selected" data-bangs="see-through" aria-pressed="true">시스루뱅</button>
+              <button type="button" class="pill-option" data-bangs="leaf" aria-pressed="false">깻잎머리</button>
+              <button type="button" class="pill-option" data-bangs="full" aria-pressed="false">풀뱅</button>
+              <button type="button" class="pill-option" data-bangs="none" aria-pressed="false">앞머리 없음</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">03</span><h3>머리 색</h3></div><span class="picked-name" id="hairColorName">초콜릿 브라운</span></div>
+            <div class="swatches" role="group" aria-label="머리 색상">
+              <button type="button" class="swatch selected" style="--swatch:#49332e" data-color="#49332e" data-name="초콜릿 브라운" aria-label="초콜릿 브라운" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#171416" data-color="#171416" data-name="소프트 블랙" aria-label="소프트 블랙" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#a9634b" data-color="#a9634b" data-name="로즈 브라운" aria-label="로즈 브라운" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#c99a67" data-color="#c99a67" data-name="허니 블론드" aria-label="허니 블론드" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#9d7797" data-color="#9d7797" data-name="라일락" aria-label="라일락" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#d47789" data-color="#d47789" data-name="핑크 슈가" aria-label="핑크 슈가" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="hairColor" value="#49332e" aria-label="직접 머리 색 고르기"></label>
+          </section>
+
+          <section class="control-section" data-panel="face" hidden>
+            <div class="section-title"><div><span class="step-label">04</span><h3>피부 톤</h3></div><span class="picked-name" id="skinColorName">내추럴 베이지</span></div>
+            <div class="swatches" role="group" aria-label="피부 색상">
+              <button type="button" class="swatch selected" style="--swatch:#f3c9b0" data-skin="#f3c9b0" data-name="내추럴 베이지" aria-label="내추럴 베이지 피부" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#f8dfc7" data-skin="#f8dfc7" data-name="피치 아이보리" aria-label="피치 아이보리 피부" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#dfaa88" data-skin="#dfaa88" data-name="웜 샌드" aria-label="웜 샌드 피부" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#c78968" data-skin="#c78968" data-name="허니 브라운" aria-label="허니 브라운 피부" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#9f6952" data-skin="#9f6952" data-name="로즈 브라운" aria-label="로즈 브라운 피부" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="skinColor" value="#f3c9b0" aria-label="직접 피부색 고르기"></label>
+            <div class="section-title sub-title"><div><span class="step-label">05</span><h3>아이 렌즈 색</h3></div><span class="picked-name" id="lensColorName">허니 브라운</span></div>
+            <div class="swatches" role="group" aria-label="렌즈 색상">
+              <button type="button" class="swatch selected" style="--swatch:#8a5a3d" data-lens="#8a5a3d" data-name="허니 브라운" aria-label="허니 브라운 렌즈" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#5e8b82" data-lens="#5e8b82" data-name="올리브 그린" aria-label="올리브 그린 렌즈" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#718eaf" data-lens="#718eaf" data-name="오션 블루" aria-label="오션 블루 렌즈" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#765d8e" data-lens="#765d8e" data-name="라벤더" aria-label="라벤더 렌즈" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#322b2a" data-lens="#322b2a" data-name="딥 브라운" aria-label="딥 브라운 렌즈" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="lensColor" value="#8a5a3d" aria-label="직접 렌즈 색 고르기"></label>
+            <div class="section-title sub-title"><div><span class="step-label">06</span><h3>속눈썹</h3></div><span class="picked-name" id="lashName">내추럴</span></div>
+            <div class="option-row" role="group" aria-label="속눈썹 스타일">
+              <button type="button" class="pill-option selected" data-lashes="natural" aria-pressed="true">내추럴</button>
+              <button type="button" class="pill-option" data-lashes="doll" aria-pressed="false">인형 속눈썹</button>
+              <button type="button" class="pill-option" data-lashes="cat" aria-pressed="false">캣 아이</button>
+              <button type="button" class="pill-option" data-lashes="none" aria-pressed="false">없음</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">07</span><h3>눈썹 모양</h3></div><span class="picked-name" id="browName">내추럴</span></div>
+            <div class="option-row" role="group" aria-label="눈썹 모양">
+              <button type="button" class="pill-option selected" data-brow="natural" aria-pressed="true">내추럴</button>
+              <button type="button" class="pill-option" data-brow="arch" aria-pressed="false">아치형</button>
+              <button type="button" class="pill-option" data-brow="straight" aria-pressed="false">일자형</button>
+              <button type="button" class="pill-option" data-brow="soft" aria-pressed="false">소프트</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">08</span><h3>볼터치</h3></div><span class="picked-name" id="blushName">피치</span></div>
+            <div class="swatches blush-swatches" role="group" aria-label="볼터치 색상">
+              <button type="button" class="swatch selected" style="--swatch:#ef9a91" data-blush="#ef9a91" data-name="피치" aria-label="피치 볼터치" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#d9788c" data-blush="#d9788c" data-name="로즈" aria-label="로즈 볼터치" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#edb3a5" data-blush="#edb3a5" data-name="살구" aria-label="살구 볼터치" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#c97c75" data-blush="#c97c75" data-name="말린 장미" aria-label="말린 장미 볼터치" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="blush" value="#ef9a91" aria-label="직접 볼터치 색 고르기"></label>
+            <div class="section-title sub-title"><div><span class="step-label">09</span><h3>립 컬러</h3></div><span class="picked-name" id="lipColorName">로즈 핑크</span></div>
+            <div class="swatches" role="group" aria-label="립 컬러">
+              <button type="button" class="swatch selected" style="--swatch:#c77883" data-lip="#c77883" data-name="로즈 핑크" aria-label="로즈 핑크 립" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#d47e83" data-lip="#d47e83" data-name="코랄" aria-label="코랄 립" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#a84c62" data-lip="#a84c62" data-name="베리" aria-label="베리 립" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#cc9a86" data-lip="#cc9a86" data-name="누드" aria-label="누드 립" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="lipColor" value="#c77883" aria-label="직접 립 컬러 고르기"></label>
+          </section>
+
+          <section class="control-section" data-panel="fashion" hidden>
+            <div class="section-title"><div><span class="step-label">10</span><h3>오늘의 옷</h3></div><span class="section-note">컬러를 눌러 바꿔봐요</span></div>
+            <div class="outfit-grid" role="group" aria-label="옷 스타일">
+              <button type="button" class="outfit-choice selected" data-outfit="dress" aria-pressed="true"><span class="outfit-thumb dress-thumb">♧</span><span>로맨틱 원피스</span></button>
+              <button type="button" class="outfit-choice" data-outfit="jacket" aria-pressed="false"><span class="outfit-thumb jacket-thumb">✦</span><span>시크 재킷</span></button>
+              <button type="button" class="outfit-choice" data-outfit="knit" aria-pressed="false"><span class="outfit-thumb knit-thumb">♡</span><span>포근 니트</span></button>
+              <button type="button" class="outfit-choice" data-outfit="party" aria-pressed="false"><span class="outfit-thumb party-thumb">✧</span><span>파티 룩</span></button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">11</span><h3>옷 색</h3></div><span class="picked-name" id="outfitColorName">체리 블라썸</span></div>
+            <div class="swatches" role="group" aria-label="옷 색상">
+              <button type="button" class="swatch selected" style="--swatch:#df8f9b" data-outfit-color="#df8f9b" data-name="체리 블라썸" aria-label="체리 블라썸" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#8794c9" data-outfit-color="#8794c9" data-name="라벤더 블루" aria-label="라벤더 블루" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#778c72" data-outfit-color="#778c72" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#e2b77f" data-outfit-color="#e2b77f" data-name="버터 옐로" aria-label="버터 옐로" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#514652" data-outfit-color="#514652" data-name="플럼" aria-label="플럼" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#f2eee8" data-outfit-color="#f2eee8" data-name="크림" aria-label="크림" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="outfitColor" value="#df8f9b" aria-label="직접 옷 색 고르기"></label>
+          </section>
+
+          <section class="control-section" data-panel="detail" hidden>
+            <div class="section-title"><div><span class="step-label">12</span><h3>헤어핀 모양</h3></div><span class="section-note">포인트를 더해봐요</span></div>
+            <div class="option-row pin-shapes" role="group" aria-label="헤어핀 모양">
+              <button type="button" class="pill-option selected" data-pin-shape="bow" aria-pressed="true">리본</button>
+              <button type="button" class="pill-option" data-pin-shape="star" aria-pressed="false">별</button>
+              <button type="button" class="pill-option" data-pin-shape="flower" aria-pressed="false">꽃</button>
+              <button type="button" class="pill-option" data-pin-shape="heart" aria-pressed="false">하트</button>
+              <button type="button" class="pill-option" data-pin-shape="none" aria-pressed="false">없음</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">13</span><h3>핀 색</h3></div><span class="picked-name" id="pinColorName">로즈 핑크</span></div>
+            <div class="swatches" role="group" aria-label="핀 색상">
+              <button type="button" class="swatch selected" style="--swatch:#ec8296" data-pin-color="#ec8296" data-name="로즈 핑크" aria-label="로즈 핑크" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--swatch:#f2c95d" data-pin-color="#f2c95d" data-name="골드" aria-label="골드" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#8fa4d9" data-pin-color="#8fa4d9" data-name="파우더 블루" aria-label="파우더 블루" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#f7f2e9" data-pin-color="#f7f2e9" data-name="펄 화이트" aria-label="펄 화이트" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#91aa79" data-pin-color="#91aa79" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="pinColor" value="#ec8296" aria-label="직접 핀 색 고르기"></label>
+            <div class="section-title sub-title"><div><span class="step-label">14</span><h3>핀 위치</h3></div><span class="picked-name" id="pinPositionName">오른쪽 위</span></div>
+            <div class="option-row" role="group" aria-label="핀 위치">
+              <button type="button" class="pill-option selected" data-pin-position="top-right" aria-pressed="true">오른쪽 위</button>
+              <button type="button" class="pill-option" data-pin-position="top-left" aria-pressed="false">왼쪽 위</button>
+              <button type="button" class="pill-option" data-pin-position="side-right" aria-pressed="false">오른쪽 옆</button>
+              <button type="button" class="pill-option" data-pin-position="side-left" aria-pressed="false">왼쪽 옆</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">15</span><h3>주근깨</h3></div><span class="section-note">작은 디테일도 취향대로</span></div>
+            <label class="toggle-row"><span><b>주근깨 추가</b><small>내추럴한 포인트를 더해요</small></span><input id="freckleToggle" type="checkbox"><i class="toggle-ui"></i></label>
+          </section>
+        </div>
+        <div class="editor-bottom"><span><span class="tiny-star">✦</span> 원하는 만큼 자유롭게 바꿔봐!</span><button type="button" id="randomButton" class="random-button">✧ 랜덤 룩</button></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>MAKE YOUR OWN BLOOM ✿</span><span>예쁜 건 정답이 없으니까, 네가 좋아하는 대로.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
