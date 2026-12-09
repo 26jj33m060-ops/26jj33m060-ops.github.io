@@ -135,6 +135,7 @@
             <div class="face">
               <div class="ear ear-left"></div><div class="ear ear-right"></div>
               <div class="face-shape"></div>
+              <div class="beard" aria-hidden="true"><i></i><i></i></div>
               <div class="brows" id="brows"><i></i><i></i></div>
               <div class="eyes"><i class="eye eye-left"><b class="lens"></b><b class="shine"></b></i><i class="eye eye-right"><b class="lens"></b><b class="shine"></b></i></div>
               <div class="blush blush-left"></div><div class="blush blush-right"></div>
@@ -295,6 +296,13 @@
               <button type="button" class="swatch" style="--swatch:#bf8c7c" data-lip="#bf8c7c" data-name="누드 브릭" aria-label="누드 브릭 틴트" aria-pressed="false"></button>
             </div>
             <label class="custom-color" data-gender-option="male">직접 고르기 <input type="color" data-custom-color="lipColor" value="#a86d72" aria-label="직접 틴트 색 고르기"></label>
+            <div class="section-title sub-title" data-gender-option="male"><div><h3>수염 스타일</h3></div><span class="picked-name" id="maleBeardName">없음</span></div>
+            <div class="option-row" data-gender-option="male" role="group" aria-label="남성 수염 스타일">
+              <button type="button" class="pill-option selected" data-gender-option="male" data-beard="none" aria-pressed="true">없음</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-beard="hipster" aria-pressed="false">힙스터 수염</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-beard="goatee" aria-pressed="false">구티 수염</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-beard="mustache" aria-pressed="false">콧수염</button>
+            </div>
           </section>
 
           <section class="control-section" data-panel="fashion" hidden>

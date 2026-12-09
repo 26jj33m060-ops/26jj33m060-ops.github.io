@@ -16,6 +16,7 @@ const state = {
   skinColor: '#f3c9b0',
   lensColor: '#8a5a3d',
   lashes: 'natural',
+  beard: 'none',
   brow: 'natural',
   browName: '내추럴',
   blush: '#ef9a91',
@@ -33,6 +34,7 @@ const maleDefaults = {
   bangs: 'm-curtain',
   hairColor: '#171416',
   lashes: 'm-none',
+  beard: 'none',
   brow: 'm-natural',
   browName: '내추럴',
   blush: '#d99a8b',
@@ -59,6 +61,7 @@ function paintAvatar() {
   avatar.dataset.outfit = state.outfit;
   avatar.dataset.pinPosition = state.pinPosition;
   avatar.dataset.lashes = state.lashes;
+  avatar.dataset.beard = state.beard;
   avatar.style.setProperty('--hair-color', state.hairColor);
   avatar.style.setProperty('--skin-color', state.skinColor);
   avatar.style.setProperty('--lens-color', state.lensColor);
@@ -83,6 +86,9 @@ function paintAvatar() {
   };
   document.querySelector('#lashName').textContent = lashNames[state.lashes];
   document.querySelector('#maleLashName').textContent = lashNames[state.lashes];
+  document.querySelector('#maleBeardName').textContent = ({
+    none: '없음', hipster: '힙스터 수염', goatee: '구티 수염', mustache: '콧수염'
+  })[state.beard];
   document.querySelector('#browName').textContent = state.browName;
   document.querySelector('#maleBrowName').textContent = state.browName;
   const blushName = nameFor('[data-blush]', state.blush, 'data-blush');
@@ -150,6 +156,7 @@ bindChoice('button[data-color]', 'hairColor', 'color');
 bindChoice('button[data-skin]', 'skinColor', 'skin');
 bindChoice('button[data-lens]', 'lensColor', 'lens');
 bindChoice('button[data-lashes]', 'lashes', 'lashes');
+bindChoice('button[data-beard]', 'beard', 'beard');
 bindChoice('button[data-brow]', 'brow', 'brow');
 bindChoice('button[data-blush]', 'blush', 'blush');
 bindChoice('button[data-lip]', 'lipColor', 'lip');
@@ -184,6 +191,7 @@ const choiceBindings = [
   ['button[data-skin]', 'skin', 'skinColor'],
   ['button[data-lens]', 'lens', 'lensColor'],
   ['button[data-lashes]', 'lashes', 'lashes'],
+  ['button[data-beard]', 'beard', 'beard'],
   ['button[data-brow]', 'brow', 'brow'],
   ['button[data-blush]', 'blush', 'blush'],
   ['button[data-lip]', 'lip', 'lipColor'],
@@ -264,7 +272,7 @@ randomButton.addEventListener('click', () => {
   };
   [
     'button[data-hairstyle]', 'button[data-bangs]', 'button[data-color]', 'button[data-skin]', 'button[data-lens]',
-    'button[data-lashes]', 'button[data-brow]', 'button[data-blush]', 'button[data-lip]',
+    'button[data-lashes]', 'button[data-beard]', 'button[data-brow]', 'button[data-blush]', 'button[data-lip]',
     'button[data-outfit]', 'button[data-outfit-color]', 'button[data-pin-shape]',
     'button[data-pin-color]', 'button[data-pin-position]'
   ].forEach(choose);
