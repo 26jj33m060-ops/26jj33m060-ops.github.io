@@ -11,12 +11,32 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell">
+  <div class="gender-gate" id="genderGate" role="dialog" aria-modal="true" aria-labelledby="genderTitle">
+    <div class="gender-card">
+      <p class="eyebrow">WELCOME TO BLOOM</p>
+      <h2 id="genderTitle">어떤 캐릭터로 시작할까요?</h2>
+      <p class="gender-intro">원하는 캐릭터를 고르면 꾸미기를 시작할 수 있어요.</p>
+      <div class="gender-options">
+        <button class="gender-option" type="button" data-gender="female" autofocus>
+          <span class="gender-symbol" aria-hidden="true">♀</span>
+          <span>여성 캐릭터</span>
+        </button>
+        <button class="gender-option" type="button" data-gender="male">
+          <span class="gender-symbol" aria-hidden="true">♂</span>
+          <span>남성 캐릭터</span>
+        </button>
+      </div>
+      <p class="gender-footnote">헤어와 메이크업은 선택 후에도 자유롭게 바꿀 수 있어요.</p>
+    </div>
+  </div>
+  <main class="app-shell" id="appContent" inert>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="블룸 홈"><span class="brand-icon">✿</span><span>BLOOM<small>MAKEOVER STUDIO</small></span></a>
       <div class="top-note"><span class="online-dot"></span> 오늘의 무드 <strong>Soft & Chic</strong></div>
       <button class="header-reset" id="resetButton" type="button">↺ <span>처음부터</span></button>
     </header>
+
+    <p class="sdg-message"><strong>SDGs 10 · 불평등 감소</strong> 성별과 외모에 관계없이 누구나 자신만의 아름다움을 자유롭게 표현해요.</p>
 
     <section class="intro" id="top">
       <p class="eyebrow">YOUR STYLE, YOUR RULES</p>
@@ -31,10 +51,87 @@
           <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div><div class="sparkle sparkle-three">·</div>
           <div class="halo"></div>
           <div class="avatar" id="avatar" aria-label="꾸미는 캐릭터">
+            <svg class="hair-art-back" viewBox="0 0 280 418" aria-hidden="true">
+              <g class="hair-art-style hair-art-short">
+                <path d="M52 135C44 111 46 77 59 54C75 27 104 17 140 17C176 17 205 28 221 55C235 79 237 111 228 136C215 125 208 111 197 101C181 85 162 78 140 78C118 78 99 85 83 101C72 112 65 126 52 135Z"/>
+                <path d="M57 93C45 103 40 123 44 145C46 164 53 180 65 188C76 194 84 185 80 173C76 157 78 139 84 123C78 109 69 99 57 93Z"/>
+                <path d="M57 93C45 103 40 123 44 145C46 164 53 180 65 188C76 194 84 185 80 173C76 157 78 139 84 123C78 109 69 99 57 93Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="hair-art-shine" d="M77 58C94 36 115 28 139 27"/>
+                <path class="hair-art-shine" d="M57 116C53 135 55 155 62 169"/>
+                <path class="hair-art-shine" d="M223 116C227 135 225 155 218 169"/>
+              </g>
+              <g class="hair-art-style hair-art-twin">
+                <path d="M52 135C44 111 46 77 59 54C75 27 104 17 140 17C176 17 205 28 221 55C235 79 237 111 228 136C215 125 208 111 197 101C181 85 162 78 140 78C118 78 99 85 83 101C72 112 65 126 52 135Z"/>
+                <path d="M68 97C55 88 43 98 40 113C37 131 43 147 40 165C36 188 40 211 51 228C59 240 72 240 78 231C83 223 78 211 76 199C73 180 76 162 81 145C87 126 84 108 68 97Z"/>
+                <path d="M68 97C55 88 43 98 40 113C37 131 43 147 40 165C36 188 40 211 51 228C59 240 72 240 78 231C83 223 78 211 76 199C73 180 76 162 81 145C87 126 84 108 68 97Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="hair-art-shine" d="M76 58C97 36 119 28 140 28"/>
+                <path class="hair-art-shine" d="M51 118C47 143 51 173 59 190"/>
+                <path class="hair-art-shine" d="M229 118C233 143 229 173 221 190"/>
+              </g>
+              <g class="hair-art-style hair-art-updo">
+                <path d="M52 135C44 111 46 77 59 54C75 27 104 17 140 17C176 17 205 28 221 55C235 79 237 111 228 136C215 125 208 111 197 101C181 85 162 78 140 78C118 78 99 85 83 101C72 112 65 126 52 135Z"/>
+                <path d="M194 82C211 91 222 108 224 129C226 151 218 171 209 188C203 200 203 211 210 216C218 222 228 218 233 211C230 223 222 229 212 227C200 224 197 213 201 198C207 179 215 160 216 138C217 115 207 94 194 82Z"/>
+                <path class="hair-art-shine" d="M77 58C97 36 119 28 140 28"/>
+                <path class="hair-art-shine" d="M204 98C217 114 219 138 213 158"/>
+                <path class="hair-art-shine" d="M207 188C202 199 203 209 210 215"/>
+              </g>
+              <g class="hair-art-style hair-art-bun">
+                <path d="M52 135C44 111 46 77 59 54C75 27 104 17 140 17C176 17 205 28 221 55C235 79 237 111 228 136C215 125 208 111 197 101C181 85 162 78 140 78C118 78 99 85 83 101C72 112 65 126 52 135Z"/>
+                <path d="M103 39C98 23 111 7 131 4C151 0 172 10 177 27C182 44 167 57 145 59C124 61 108 52 103 39Z"/>
+                <path class="hair-art-shine" d="M77 58C97 36 119 28 140 28"/>
+                <path class="hair-art-shine" d="M116 22C126 12 146 10 158 17"/>
+              </g>
+            </svg>
             <div class="hair-back hair-layer" id="hairBack"></div>
+            <div class="neck"></div>
             <div class="body-outfit" id="outfitBody"><div class="outfit-detail" id="outfitDetail"></div></div>
+            <span class="hair-tail hair-tail-left" aria-hidden="true"></span><span class="hair-tail hair-tail-right" aria-hidden="true"></span>
+            <span class="hair-bun" aria-hidden="true"></span>
+            <span class="hair-tie hair-tie-left" aria-hidden="true"></span><span class="hair-tie hair-tie-right" aria-hidden="true"></span>
             <div class="hair-lock hair-lock-left" aria-hidden="true"></div>
             <div class="hair-lock hair-lock-right" aria-hidden="true"></div>
+            <svg class="hair-flow" viewBox="0 0 280 418" aria-hidden="true">
+              <g class="hair-flow-style hair-flow-s-wave">
+                <path class="flow-lock" d="M59 86C43 102 39 127 43 151C47 174 38 194 43 215C48 235 39 254 44 274C50 295 40 313 47 334C52 350 43 367 51 382C57 395 72 394 77 383C83 370 75 357 79 343C85 322 98 309 90 288C83 269 95 249 89 228C83 206 96 184 89 162C82 138 88 112 74 93Z"/>
+                <path class="flow-lock" d="M59 86C43 102 39 127 43 151C47 174 38 194 43 215C48 235 39 254 44 274C50 295 40 313 47 334C52 350 43 367 51 382C57 395 72 394 77 383C83 370 75 357 79 343C85 322 98 309 90 288C83 269 95 249 89 228C83 206 96 184 89 162C82 138 88 112 74 93Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M57 117C47 139 54 164 56 181C59 199 50 216 55 232"/>
+                <path class="flow-shine" d="M57 117C47 139 54 164 56 181C59 199 50 216 55 232" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+              <g class="hair-flow-style hair-flow-layered">
+                <path class="flow-lock" d="M58 84C42 103 43 132 47 155C51 180 41 201 48 224C56 248 45 269 51 289C55 305 51 319 60 328C68 336 81 329 82 317C83 301 75 285 82 268C91 245 79 222 86 199C94 173 82 144 88 119C92 102 78 87 58 84Z"/>
+                <path class="flow-lock" d="M74 103C61 125 67 151 68 174C68 198 79 218 73 240C68 260 65 278 75 293C83 305 98 307 103 296C109 283 98 269 101 251C105 229 94 209 101 187C108 164 100 135 91 119C86 111 81 106 74 103Z"/>
+                <path class="flow-lock" d="M58 84C42 103 43 132 47 155C51 180 41 201 48 224C56 248 45 269 51 289C55 305 51 319 60 328C68 336 81 329 82 317C83 301 75 285 82 268C91 245 79 222 86 199C94 173 82 144 88 119C92 102 78 87 58 84Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-lock" d="M74 103C61 125 67 151 68 174C68 198 79 218 73 240C68 260 65 278 75 293C83 305 98 307 103 296C109 283 98 269 101 251C105 229 94 209 101 187C108 164 100 135 91 119C86 111 81 106 74 103Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M57 118C49 143 59 165 59 184C60 202 53 217 60 236"/>
+                <path class="flow-shine" d="M57 118C49 143 59 165 59 184C60 202 53 217 60 236" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+              <g class="hair-flow-style hair-flow-hush">
+                <path class="flow-lock" d="M58 84C42 103 43 130 46 154C49 176 40 194 47 213C53 230 46 246 50 262C54 276 64 281 73 274C83 266 76 250 83 237C91 220 80 201 87 182C95 158 84 133 89 114C94 97 78 85 58 84Z"/>
+                <path class="flow-lock" d="M67 130C51 157 61 181 62 201C62 221 52 237 59 253C64 267 77 270 84 258C90 247 83 234 90 219C98 200 88 181 96 163C102 148 87 132 67 130Z"/>
+                <path class="flow-lock" d="M58 84C42 103 43 130 46 154C49 176 40 194 47 213C53 230 46 246 50 262C54 276 64 281 73 274C83 266 76 250 83 237C91 220 80 201 87 182C95 158 84 133 89 114C94 97 78 85 58 84Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-lock" d="M67 130C51 157 61 181 62 201C62 221 52 237 59 253C64 267 77 270 84 258C90 247 83 234 90 219C98 200 88 181 96 163C102 148 87 132 67 130Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M58 117C50 139 59 158 59 174"/>
+                <path class="flow-shine" d="M58 117C50 139 59 158 59 174" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+              <g class="hair-flow-style hair-flow-medium">
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 179 41 198 48 222C55 244 47 261 54 280C59 294 73 298 81 288C88 278 78 264 84 249C92 227 80 208 87 185C94 158 82 132 89 111C94 96 78 85 58 84Z"/>
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 179 41 198 48 222C55 244 47 261 54 280C59 294 73 298 81 288C88 278 78 264 84 249C92 227 80 208 87 185C94 158 82 132 89 111C94 96 78 85 58 84Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M57 117C49 142 59 164 58 184C58 201 53 216 60 235"/>
+                <path class="flow-shine" d="M57 117C49 142 59 164 58 184C58 201 53 216 60 235" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+              <g class="hair-flow-style hair-flow-medium-curl">
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 178 42 198 48 220C53 240 48 254 55 267C62 280 78 280 83 268C88 257 77 248 83 235C91 216 80 199 87 179C94 154 82 130 89 110C94 95 78 85 58 84Z"/>
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 178 42 198 48 220C53 240 48 254 55 267C62 280 78 280 83 268C88 257 77 248 83 235C91 216 80 199 87 179C94 154 82 130 89 110C94 95 78 85 58 84Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M57 117C49 141 59 160 58 180C58 196 54 208 60 225"/>
+                <path class="flow-shine" d="M57 117C49 141 59 160 58 180C58 196 54 208 60 225" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+              <g class="hair-flow-style hair-flow-bob-layered">
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 178 42 196 49 215C56 232 68 239 78 230C88 221 77 208 83 193C91 172 80 151 87 130C93 109 78 85 58 84Z"/>
+                <path class="flow-lock" d="M58 84C42 103 43 131 47 155C51 178 42 196 49 215C56 232 68 239 78 230C88 221 77 208 83 193C91 172 80 151 87 130C93 109 78 85 58 84Z" transform="translate(280 0) scale(-1 1)"/>
+                <path class="flow-shine" d="M57 117C49 140 59 158 58 177"/>
+                <path class="flow-shine" d="M57 117C49 140 59 158 58 177" transform="translate(280 0) scale(-1 1)"/>
+              </g>
+            </svg>
             <div class="face">
               <div class="ear ear-left"></div><div class="ear ear-right"></div>
               <div class="face-shape"></div>
@@ -45,7 +142,21 @@
               <div class="freckles" id="freckles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="hair-front hair-layer" id="hairFront"></div>
-            <div class="bang-strands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="bang-strands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="bang-art" viewBox="0 0 280 418" aria-hidden="true">
+              <path d="M82 54C77 64 79 78 85 91C84 77 83 64 82 54Z"/>
+              <path d="M94 51C89 63 93 79 100 94C98 78 96 63 94 51Z"/>
+              <path d="M107 49C103 63 108 82 116 99C114 80 111 62 107 49Z"/>
+              <path d="M121 48C117 62 122 83 131 103C129 83 125 62 121 48Z"/>
+              <path d="M136 47C133 63 138 84 145 104C144 83 140 62 136 47Z"/>
+              <path d="M151 48C149 64 153 83 160 100C159 81 155 62 151 48Z"/>
+              <path d="M166 50C165 65 169 81 176 95C175 79 171 63 166 50Z"/>
+              <path d="M180 53C180 67 184 80 190 90C189 77 185 64 180 53Z"/>
+              <path class="bang-highlight" d="M81 59C80 67 82 75 84 81"/>
+              <path class="bang-highlight" d="M106 56C105 66 109 78 112 86"/>
+              <path class="bang-highlight" d="M135 55C134 67 138 81 141 88"/>
+              <path class="bang-highlight" d="M165 57C165 68 169 78 172 84"/>
+            </svg>
             <div class="hair-accessory" id="hairAccessory" aria-hidden="true"></div>
           </div>
           <div class="stage-caption"><span>MY BLOOM LOOK</span><b id="lookCaption">오늘의 첫 번째 룩</b></div>
@@ -54,7 +165,7 @@
       </div>
 
       <aside class="editor-panel">
-        <div class="editor-heading"><div><p class="eyebrow">THE STYLE BAR</p><h2>나만의 룩 만들기</h2></div><span class="edit-icon">✎</span></div>
+        <div class="editor-heading"><div><p class="eyebrow">THE STYLE BAR</p><h2 id="editorTitle">나만의 룩 만들기</h2></div><span class="edit-icon">✎</span></div>
         <div class="tabs" role="tablist" aria-label="꾸미기 메뉴">
           <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="hair">헤어</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-tab="face">페이스</button>
@@ -64,28 +175,47 @@
 
         <div class="editor-scroll">
           <section class="control-section" data-panel="hair">
-            <div class="section-title"><div><span class="step-label">01</span><h3>헤어 스타일</h3></div><span class="section-note">마음에 드는 스타일을 골라요</span></div>
+            <div class="section-title"><div><span class="step-label">01</span><h3 id="hairStyleTitle">여성 헤어스타일</h3></div><span class="section-note">마음에 드는 스타일을 골라요</span></div>
             <div class="choice-grid hairstyle-grid" role="group" aria-label="머리 스타일">
-              <button type="button" class="choice-card selected" data-hairstyle="long" aria-pressed="true"><span class="hair-icon long-icon">〰</span><span>롱 웨이브</span></button>
-              <button type="button" class="choice-card" data-hairstyle="bob" aria-pressed="false"><span class="hair-icon bob-icon">◡</span><span>단발</span></button>
-              <button type="button" class="choice-card" data-hairstyle="ponytail" aria-pressed="false"><span class="hair-icon pony-icon">♧</span><span>포니테일</span></button>
-              <button type="button" class="choice-card" data-hairstyle="updo" aria-pressed="false"><span class="hair-icon updo-icon">♧</span><span>로우 번</span></button>
+              <button type="button" class="choice-card selected" data-gender-option="female" data-hairstyle="long" aria-pressed="true"><span class="hair-icon long-icon">〰</span><span>롱 웨이브</span></button>
+              <button type="button" class="choice-card" data-gender-option="female" data-hairstyle="s-wave" aria-pressed="false"><span class="hair-icon wave-icon">≈</span><span>S컬 웨이브</span></button>
+              <button type="button" class="choice-card" data-gender-option="female" data-hairstyle="hush" aria-pressed="false"><span class="hair-icon hush-icon">〰</span><span>허쉬컷</span></button>
+              <button type="button" class="choice-card" data-gender-option="female" data-hairstyle="medium" aria-pressed="false"><span class="hair-icon medium-icon">◡</span><span>미디엄 레이어드</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-two-block" aria-pressed="false"><span class="hair-icon">⌁</span><span>투블럭 가르마</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-comma" aria-pressed="false"><span class="hair-icon">⌒</span><span>쉼표 머리</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-side-part" aria-pressed="false"><span class="hair-icon">〽</span><span>포마드 가르마</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-crop" aria-pressed="false"><span class="hair-icon">⌒</span><span>크롭컷</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-textured" aria-pressed="false"><span class="hair-icon">〰</span><span>텍스처드 컷</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-crew" aria-pressed="false"><span class="hair-icon">⌒</span><span>크루컷</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-buzz" aria-pressed="false"><span class="hair-icon">◠</span><span>버즈컷</span></button>
+              <button type="button" class="choice-card" data-gender-option="male" data-hairstyle="m-wave" aria-pressed="false"><span class="hair-icon">〰</span><span>내추럴 웨이브</span></button>
             </div>
-            <div class="section-title sub-title"><div><span class="step-label">02</span><h3>앞머리 스타일</h3></div><span class="section-note">분위기를 바꿔봐요</span></div>
-            <div class="option-row bangs-options" role="group" aria-label="앞머리 스타일">
-              <button type="button" class="pill-option selected" data-bangs="see-through" aria-pressed="true">시스루뱅</button>
+            <div class="section-title sub-title"><div><span class="step-label">02</span><h3 id="bangsTitle">앞머리 스타일</h3></div><span class="section-note">분위기를 바꿔봐요</span></div>
+            <div class="option-row bangs-options" data-gender-option="female" role="group" aria-label="여성 앞머리 스타일">
+              <button type="button" class="pill-option" data-bangs="see-through" aria-pressed="false">시스루뱅</button>
               <button type="button" class="pill-option" data-bangs="leaf" aria-pressed="false">깻잎머리</button>
               <button type="button" class="pill-option" data-bangs="full" aria-pressed="false">풀뱅</button>
-              <button type="button" class="pill-option" data-bangs="none" aria-pressed="false">앞머리 없음</button>
+              <button type="button" class="pill-option selected" data-bangs="none" aria-pressed="true">앞머리 없음</button>
+            </div>
+            <div class="option-row bangs-options" data-gender-option="male" role="group" aria-label="남성 앞머리와 가르마">
+              <button type="button" class="pill-option" data-bangs="m-curtain" aria-pressed="false">가르마</button>
+              <button type="button" class="pill-option" data-bangs="m-comma" aria-pressed="false">쉼표 앞머리</button>
+              <button type="button" class="pill-option" data-bangs="m-down" aria-pressed="false">내린 앞머리</button>
+              <button type="button" class="pill-option" data-bangs="m-none" aria-pressed="false">올린 머리</button>
             </div>
             <div class="section-title sub-title"><div><span class="step-label">03</span><h3>머리 색</h3></div><span class="picked-name" id="hairColorName">초콜릿 브라운</span></div>
             <div class="swatches" role="group" aria-label="머리 색상">
-              <button type="button" class="swatch selected" style="--swatch:#49332e" data-color="#49332e" data-name="초콜릿 브라운" aria-label="초콜릿 브라운" aria-pressed="true"></button>
-              <button type="button" class="swatch" style="--swatch:#171416" data-color="#171416" data-name="소프트 블랙" aria-label="소프트 블랙" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#a9634b" data-color="#a9634b" data-name="로즈 브라운" aria-label="로즈 브라운" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#c99a67" data-color="#c99a67" data-name="허니 블론드" aria-label="허니 블론드" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#9d7797" data-color="#9d7797" data-name="라일락" aria-label="라일락" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#d47789" data-color="#d47789" data-name="핑크 슈가" aria-label="핑크 슈가" aria-pressed="false"></button>
+              <button type="button" class="swatch selected" data-gender-option="female" style="--swatch:#49332e" data-color="#49332e" data-name="초콜릿 브라운" aria-label="초콜릿 브라운" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#171416" data-color="#171416" data-name="소프트 블랙" aria-label="소프트 블랙" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#a9634b" data-color="#a9634b" data-name="로즈 브라운" aria-label="로즈 브라운" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#c99a67" data-color="#c99a67" data-name="허니 블론드" aria-label="허니 블론드" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#9d7797" data-color="#9d7797" data-name="라일락" aria-label="라일락" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#d47789" data-color="#d47789" data-name="핑크 슈가" aria-label="핑크 슈가" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#171416" data-color="#171416" data-name="블랙" aria-label="블랙" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#49332e" data-color="#49332e" data-name="다크 브라운" aria-label="다크 브라운" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#6e625d" data-color="#6e625d" data-name="애쉬 브라운" aria-label="애쉬 브라운" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#2e3a54" data-color="#2e3a54" data-name="블루 블랙" aria-label="블루 블랙" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#b5b4b1" data-color="#b5b4b1" data-name="실버 그레이" aria-label="실버 그레이" aria-pressed="false"></button>
             </div>
             <label class="custom-color">직접 고르기 <input type="color" data-custom-color="hairColor" value="#49332e" aria-label="직접 머리 색 고르기"></label>
           </section>
@@ -109,82 +239,130 @@
               <button type="button" class="swatch" style="--swatch:#322b2a" data-lens="#322b2a" data-name="딥 브라운" aria-label="딥 브라운 렌즈" aria-pressed="false"></button>
             </div>
             <label class="custom-color">직접 고르기 <input type="color" data-custom-color="lensColor" value="#8a5a3d" aria-label="직접 렌즈 색 고르기"></label>
-            <div class="section-title sub-title"><div><span class="step-label">06</span><h3>속눈썹</h3></div><span class="picked-name" id="lashName">내추럴</span></div>
-            <div class="option-row" role="group" aria-label="속눈썹 스타일">
+            <div class="section-title sub-title" data-gender-option="female"><div><span class="step-label">06</span><h3>속눈썹</h3></div><span class="picked-name" id="lashName">내추럴</span></div>
+            <div class="option-row" data-gender-option="female" role="group" aria-label="여성 속눈썹 스타일">
               <button type="button" class="pill-option selected" data-lashes="natural" aria-pressed="true">내추럴</button>
               <button type="button" class="pill-option" data-lashes="doll" aria-pressed="false">인형 속눈썹</button>
               <button type="button" class="pill-option" data-lashes="cat" aria-pressed="false">캣 아이</button>
               <button type="button" class="pill-option" data-lashes="none" aria-pressed="false">없음</button>
             </div>
-            <div class="section-title sub-title"><div><span class="step-label">07</span><h3>눈썹 모양</h3></div><span class="picked-name" id="browName">내추럴</span></div>
-            <div class="option-row" role="group" aria-label="눈썹 모양">
+            <div class="section-title sub-title" data-gender-option="male"><div><span class="step-label">06</span><h3>속눈썹</h3></div><span class="picked-name" id="maleLashName">없음</span></div>
+            <div class="option-row" data-gender-option="male" role="group" aria-label="남성 속눈썹 표현">
+              <button type="button" class="pill-option" data-lashes="m-none" aria-pressed="false">없음</button>
+            </div>
+            <div class="section-title sub-title" data-gender-option="female"><div><span class="step-label">07</span><h3>눈썹 모양</h3></div><span class="picked-name" id="browName">내추럴</span></div>
+            <div class="option-row" data-gender-option="female" role="group" aria-label="여성 눈썹 모양">
               <button type="button" class="pill-option selected" data-brow="natural" aria-pressed="true">내추럴</button>
               <button type="button" class="pill-option" data-brow="arch" aria-pressed="false">아치형</button>
               <button type="button" class="pill-option" data-brow="straight" aria-pressed="false">일자형</button>
               <button type="button" class="pill-option" data-brow="soft" aria-pressed="false">소프트</button>
             </div>
-            <div class="section-title sub-title"><div><span class="step-label">08</span><h3>볼터치</h3></div><span class="picked-name" id="blushName">피치</span></div>
-            <div class="swatches blush-swatches" role="group" aria-label="볼터치 색상">
+            <div class="section-title sub-title" data-gender-option="male"><div><span class="step-label">07</span><h3>눈썹 스타일</h3></div><span class="picked-name" id="maleBrowName">내추럴</span></div>
+            <div class="option-row" data-gender-option="male" role="group" aria-label="남성 눈썹 모양">
+              <button type="button" class="pill-option" data-brow="m-natural" aria-pressed="false">내추럴</button>
+              <button type="button" class="pill-option" data-brow="m-straight" aria-pressed="false">일자형</button>
+              <button type="button" class="pill-option" data-brow="m-defined" aria-pressed="false">선명한 눈썹</button>
+              <button type="button" class="pill-option" data-brow="m-soft" aria-pressed="false">부드러운 눈썹</button>
+            </div>
+            <div class="section-title sub-title" data-gender-option="female"><div><span class="step-label">08</span><h3>볼터치</h3></div><span class="picked-name" id="blushName">피치</span></div>
+            <div class="swatches blush-swatches" data-gender-option="female" role="group" aria-label="여성 볼터치 색상">
               <button type="button" class="swatch selected" style="--swatch:#ef9a91" data-blush="#ef9a91" data-name="피치" aria-label="피치 볼터치" aria-pressed="true"></button>
               <button type="button" class="swatch" style="--swatch:#d9788c" data-blush="#d9788c" data-name="로즈" aria-label="로즈 볼터치" aria-pressed="false"></button>
               <button type="button" class="swatch" style="--swatch:#edb3a5" data-blush="#edb3a5" data-name="살구" aria-label="살구 볼터치" aria-pressed="false"></button>
               <button type="button" class="swatch" style="--swatch:#c97c75" data-blush="#c97c75" data-name="말린 장미" aria-label="말린 장미 볼터치" aria-pressed="false"></button>
             </div>
-            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="blush" value="#ef9a91" aria-label="직접 볼터치 색 고르기"></label>
-            <div class="section-title sub-title"><div><span class="step-label">09</span><h3>립 컬러</h3></div><span class="picked-name" id="lipColorName">로즈 핑크</span></div>
-            <div class="swatches" role="group" aria-label="립 컬러">
+            <label class="custom-color" data-gender-option="female">직접 고르기 <input type="color" data-custom-color="blush" value="#ef9a91" aria-label="직접 볼터치 색 고르기"></label>
+            <div class="section-title sub-title" data-gender-option="male"><div><span class="step-label">08</span><h3>내추럴 혈색</h3></div><span class="picked-name" id="maleBlushName">로지 베이지</span></div>
+            <div class="swatches blush-swatches" data-gender-option="male" role="group" aria-label="남성 혈색 색상">
+              <button type="button" class="swatch" style="--swatch:#d99a8b" data-blush="#d99a8b" data-name="로지 베이지" aria-label="로지 베이지 혈색" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#ca8279" data-blush="#ca8279" data-name="웜 코랄" aria-label="웜 코랄 혈색" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#b87970" data-blush="#b87970" data-name="소프트 브릭" aria-label="소프트 브릭 혈색" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color" data-gender-option="male">직접 고르기 <input type="color" data-custom-color="blush" value="#d99a8b" aria-label="직접 혈색 색 고르기"></label>
+            <div class="section-title sub-title" data-gender-option="female"><div><span class="step-label">09</span><h3>립 컬러</h3></div><span class="picked-name" id="lipColorName">로즈 핑크</span></div>
+            <div class="swatches" data-gender-option="female" role="group" aria-label="여성 립 컬러">
               <button type="button" class="swatch selected" style="--swatch:#c77883" data-lip="#c77883" data-name="로즈 핑크" aria-label="로즈 핑크 립" aria-pressed="true"></button>
               <button type="button" class="swatch" style="--swatch:#d47e83" data-lip="#d47e83" data-name="코랄" aria-label="코랄 립" aria-pressed="false"></button>
               <button type="button" class="swatch" style="--swatch:#a84c62" data-lip="#a84c62" data-name="베리" aria-label="베리 립" aria-pressed="false"></button>
               <button type="button" class="swatch" style="--swatch:#cc9a86" data-lip="#cc9a86" data-name="누드" aria-label="누드 립" aria-pressed="false"></button>
             </div>
-            <label class="custom-color">직접 고르기 <input type="color" data-custom-color="lipColor" value="#c77883" aria-label="직접 립 컬러 고르기"></label>
+            <label class="custom-color" data-gender-option="female">직접 고르기 <input type="color" data-custom-color="lipColor" value="#c77883" aria-label="직접 립 컬러 고르기"></label>
+            <div class="section-title sub-title" data-gender-option="male"><div><span class="step-label">09</span><h3>립 틴트</h3></div><span class="picked-name" id="maleLipName">로즈 브라운</span></div>
+            <div class="swatches" data-gender-option="male" role="group" aria-label="남성 립 틴트">
+              <button type="button" class="swatch" style="--swatch:#a86d72" data-lip="#a86d72" data-name="로즈 브라운" aria-label="로즈 브라운 틴트" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#b87874" data-lip="#b87874" data-name="코랄 브라운" aria-label="코랄 브라운 틴트" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#8d5f62" data-lip="#8d5f62" data-name="뮤트 베리" aria-label="뮤트 베리 틴트" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--swatch:#bf8c7c" data-lip="#bf8c7c" data-name="누드 브릭" aria-label="누드 브릭 틴트" aria-pressed="false"></button>
+            </div>
+            <label class="custom-color" data-gender-option="male">직접 고르기 <input type="color" data-custom-color="lipColor" value="#a86d72" aria-label="직접 틴트 색 고르기"></label>
           </section>
 
           <section class="control-section" data-panel="fashion" hidden>
-            <div class="section-title"><div><span class="step-label">10</span><h3>오늘의 옷</h3></div><span class="section-note">컬러를 눌러 바꿔봐요</span></div>
+            <div class="section-title"><div><span class="step-label">10</span><h3 id="outfitTitle">여성 의상</h3></div><span class="section-note">컬러를 눌러 바꿔봐요</span></div>
             <div class="outfit-grid" role="group" aria-label="옷 스타일">
-              <button type="button" class="outfit-choice selected" data-outfit="dress" aria-pressed="true"><span class="outfit-thumb dress-thumb">♧</span><span>로맨틱 원피스</span></button>
-              <button type="button" class="outfit-choice" data-outfit="jacket" aria-pressed="false"><span class="outfit-thumb jacket-thumb">✦</span><span>시크 재킷</span></button>
-              <button type="button" class="outfit-choice" data-outfit="knit" aria-pressed="false"><span class="outfit-thumb knit-thumb">♡</span><span>포근 니트</span></button>
-              <button type="button" class="outfit-choice" data-outfit="party" aria-pressed="false"><span class="outfit-thumb party-thumb">✧</span><span>파티 룩</span></button>
+              <button type="button" class="outfit-choice selected" data-gender-option="female" data-outfit="dress" aria-pressed="true"><span class="outfit-thumb dress-thumb">♧</span><span>로맨틱 원피스</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="female" data-outfit="jacket" aria-pressed="false"><span class="outfit-thumb jacket-thumb">✦</span><span>시크 재킷</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="female" data-outfit="knit" aria-pressed="false"><span class="outfit-thumb knit-thumb">♡</span><span>포근 니트</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="female" data-outfit="party" aria-pressed="false"><span class="outfit-thumb party-thumb">✧</span><span>파티 룩</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-tee" aria-pressed="false"><span class="outfit-thumb male-tee-thumb">▰</span><span>베이직 티셔츠</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-shirt" aria-pressed="false"><span class="outfit-thumb male-shirt-thumb">◇</span><span>캐주얼 셔츠</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-jacket" aria-pressed="false"><span class="outfit-thumb male-jacket-thumb">✦</span><span>데님 재킷</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-knit" aria-pressed="false"><span class="outfit-thumb male-knit-thumb">▤</span><span>니트 스웨터</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-uniform" aria-pressed="false"><span class="outfit-thumb male-uniform-thumb">✦</span><span>군복</span></button>
+              <button type="button" class="outfit-choice" data-gender-option="male" data-outfit="m-suit" aria-pressed="false"><span class="outfit-thumb male-suit-thumb">◇</span><span>정장</span></button>
             </div>
             <div class="section-title sub-title"><div><span class="step-label">11</span><h3>옷 색</h3></div><span class="picked-name" id="outfitColorName">체리 블라썸</span></div>
             <div class="swatches" role="group" aria-label="옷 색상">
-              <button type="button" class="swatch selected" style="--swatch:#df8f9b" data-outfit-color="#df8f9b" data-name="체리 블라썸" aria-label="체리 블라썸" aria-pressed="true"></button>
-              <button type="button" class="swatch" style="--swatch:#8794c9" data-outfit-color="#8794c9" data-name="라벤더 블루" aria-label="라벤더 블루" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#778c72" data-outfit-color="#778c72" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#e2b77f" data-outfit-color="#e2b77f" data-name="버터 옐로" aria-label="버터 옐로" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#514652" data-outfit-color="#514652" data-name="플럼" aria-label="플럼" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#f2eee8" data-outfit-color="#f2eee8" data-name="크림" aria-label="크림" aria-pressed="false"></button>
+              <button type="button" class="swatch selected" data-gender-option="female" style="--swatch:#df8f9b" data-outfit-color="#df8f9b" data-name="체리 블라썸" aria-label="체리 블라썸" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#8794c9" data-outfit-color="#8794c9" data-name="라벤더 블루" aria-label="라벤더 블루" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#778c72" data-outfit-color="#778c72" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#e2b77f" data-outfit-color="#e2b77f" data-name="버터 옐로" aria-label="버터 옐로" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#514652" data-outfit-color="#514652" data-name="플럼" aria-label="플럼" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#f2eee8" data-outfit-color="#f2eee8" data-name="크림" aria-label="크림" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#8292ad" data-outfit-color="#8292ad" data-name="슬레이트 블루" aria-label="슬레이트 블루" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#2e3a54" data-outfit-color="#2e3a54" data-name="네이비" aria-label="네이비" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#727b83" data-outfit-color="#727b83" data-name="그레이" aria-label="그레이" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#5c756c" data-outfit-color="#5c756c" data-name="포레스트" aria-label="포레스트" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#c0aa8c" data-outfit-color="#c0aa8c" data-name="샌드 베이지" aria-label="샌드 베이지" aria-pressed="false"></button>
             </div>
             <label class="custom-color">직접 고르기 <input type="color" data-custom-color="outfitColor" value="#df8f9b" aria-label="직접 옷 색 고르기"></label>
           </section>
 
           <section class="control-section" data-panel="detail" hidden>
-            <div class="section-title"><div><span class="step-label">12</span><h3>헤어핀 모양</h3></div><span class="section-note">포인트를 더해봐요</span></div>
+            <div class="section-title" data-gender-option="female"><div><span class="step-label">12</span><h3 id="hairAccessoryTitle">헤어핀 모양</h3></div><span class="section-note">포인트를 더해봐요</span></div>
             <div class="option-row pin-shapes" role="group" aria-label="헤어핀 모양">
-              <button type="button" class="pill-option selected" data-pin-shape="bow" aria-pressed="true">리본</button>
-              <button type="button" class="pill-option" data-pin-shape="star" aria-pressed="false">별</button>
-              <button type="button" class="pill-option" data-pin-shape="flower" aria-pressed="false">꽃</button>
-              <button type="button" class="pill-option" data-pin-shape="heart" aria-pressed="false">하트</button>
-              <button type="button" class="pill-option" data-pin-shape="none" aria-pressed="false">없음</button>
+              <button type="button" class="pill-option selected" data-gender-option="female" data-pin-shape="bow" aria-pressed="true">리본</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-shape="star" aria-pressed="false">별</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-shape="flower" aria-pressed="false">꽃</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-shape="heart" aria-pressed="false">하트</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-shape="none" aria-pressed="false">없음</button>
             </div>
-            <div class="section-title sub-title"><div><span class="step-label">13</span><h3>핀 색</h3></div><span class="picked-name" id="pinColorName">로즈 핑크</span></div>
-            <div class="swatches" role="group" aria-label="핀 색상">
-              <button type="button" class="swatch selected" style="--swatch:#ec8296" data-pin-color="#ec8296" data-name="로즈 핑크" aria-label="로즈 핑크" aria-pressed="true"></button>
-              <button type="button" class="swatch" style="--swatch:#f2c95d" data-pin-color="#f2c95d" data-name="골드" aria-label="골드" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#8fa4d9" data-pin-color="#8fa4d9" data-name="파우더 블루" aria-label="파우더 블루" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#f7f2e9" data-pin-color="#f7f2e9" data-name="펄 화이트" aria-label="펄 화이트" aria-pressed="false"></button>
-              <button type="button" class="swatch" style="--swatch:#91aa79" data-pin-color="#91aa79" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
+            <div class="section-title" data-gender-option="male"><div><span class="step-label">12</span><h3>스타일 포인트</h3></div><span class="section-note">작은 액세서리를 골라요</span></div>
+            <div class="option-row pin-shapes" role="group" aria-label="남성 액세서리">
+              <button type="button" class="pill-option" data-gender-option="male" data-pin-shape="none" aria-pressed="false">없음</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-pin-shape="m-clip" aria-pressed="false">심플 핀</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-pin-shape="m-earring" aria-pressed="false">이어커프</button>
+            </div>
+            <div class="section-title sub-title"><div><span class="step-label">13</span><h3 id="pinColorTitle">핀 색</h3></div><span class="picked-name" id="pinColorName">로즈 핑크</span></div>
+            <div class="swatches" role="group" aria-label="액세서리 색상">
+              <button type="button" class="swatch selected" data-gender-option="female" style="--swatch:#ec8296" data-pin-color="#ec8296" data-name="로즈 핑크" aria-label="로즈 핑크" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#f2c95d" data-pin-color="#f2c95d" data-name="골드" aria-label="골드" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#8fa4d9" data-pin-color="#8fa4d9" data-name="파우더 블루" aria-label="파우더 블루" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#f7f2e9" data-pin-color="#f7f2e9" data-name="펄 화이트" aria-label="펄 화이트" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="female" style="--swatch:#91aa79" data-pin-color="#91aa79" data-name="세이지" aria-label="세이지" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#b7bcc5" data-pin-color="#b7bcc5" data-name="실버" aria-label="실버" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#b99a69" data-pin-color="#b99a69" data-name="앤틱 골드" aria-label="앤틱 골드" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-gender-option="male" style="--swatch:#30343b" data-pin-color="#30343b" data-name="건메탈" aria-label="건메탈" aria-pressed="false"></button>
             </div>
             <label class="custom-color">직접 고르기 <input type="color" data-custom-color="pinColor" value="#ec8296" aria-label="직접 핀 색 고르기"></label>
-            <div class="section-title sub-title"><div><span class="step-label">14</span><h3>핀 위치</h3></div><span class="picked-name" id="pinPositionName">오른쪽 위</span></div>
-            <div class="option-row" role="group" aria-label="핀 위치">
-              <button type="button" class="pill-option selected" data-pin-position="top-right" aria-pressed="true">오른쪽 위</button>
-              <button type="button" class="pill-option" data-pin-position="top-left" aria-pressed="false">왼쪽 위</button>
-              <button type="button" class="pill-option" data-pin-position="side-right" aria-pressed="false">오른쪽 옆</button>
-              <button type="button" class="pill-option" data-pin-position="side-left" aria-pressed="false">왼쪽 옆</button>
+            <div class="section-title sub-title"><div><span class="step-label">14</span><h3 id="pinPositionTitle">핀 위치</h3></div><span class="picked-name" id="pinPositionName">오른쪽 위</span></div>
+            <div class="option-row" role="group" aria-label="액세서리 위치">
+              <button type="button" class="pill-option selected" data-gender-option="female" data-pin-position="top-right" aria-pressed="true">오른쪽 위</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-position="top-left" aria-pressed="false">왼쪽 위</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-position="side-right" aria-pressed="false">오른쪽 옆</button>
+              <button type="button" class="pill-option" data-gender-option="female" data-pin-position="side-left" aria-pressed="false">왼쪽 옆</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-pin-position="side-right" aria-pressed="false">오른쪽 귀</button>
+              <button type="button" class="pill-option" data-gender-option="male" data-pin-position="side-left" aria-pressed="false">왼쪽 귀</button>
             </div>
             <div class="section-title sub-title"><div><span class="step-label">15</span><h3>주근깨</h3></div><span class="section-note">작은 디테일도 취향대로</span></div>
             <label class="toggle-row"><span><b>주근깨 추가</b><small>내추럴한 포인트를 더해요</small></span><input id="freckleToggle" type="checkbox"><i class="toggle-ui"></i></label>
