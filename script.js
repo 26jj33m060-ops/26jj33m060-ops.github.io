@@ -7,6 +7,7 @@ const appContent = document.querySelector('#appContent');
 const lookCaption = document.querySelector('#lookCaption');
 const freckleToggle = document.querySelector('#freckleToggle');
 const brows = document.querySelector('#brows');
+const beard = document.querySelector('#beard');
 
 const state = {
   gender: 'female',
@@ -17,6 +18,8 @@ const state = {
   lensColor: '#8a5a3d',
   lashes: 'natural',
   beard: 'none',
+  beardX: 0,
+  beardY: 0,
   brow: 'natural',
   browName: '내추럴',
   blush: '#ef9a91',
@@ -35,6 +38,8 @@ const maleDefaults = {
   hairColor: '#171416',
   lashes: 'm-none',
   beard: 'none',
+  beardX: 0,
+  beardY: 0,
   brow: 'm-natural',
   browName: '내추럴',
   blush: '#d99a8b',
@@ -53,6 +58,11 @@ const nameFor = (selector, value, attribute) => (
   ))?.dataset.name || '커스텀 컬러'
 );
 
+function paintBeardPosition() {
+  avatar.style.setProperty('--beard-x', `${state.beardX}px`);
+  avatar.style.setProperty('--beard-y', `${state.beardY}px`);
+}
+
 function paintAvatar() {
   avatar.dataset.gender = state.gender;
   appContent.dataset.gender = state.gender;
@@ -62,6 +72,7 @@ function paintAvatar() {
   avatar.dataset.pinPosition = state.pinPosition;
   avatar.dataset.lashes = state.lashes;
   avatar.dataset.beard = state.beard;
+  paintBeardPosition();
   avatar.style.setProperty('--hair-color', state.hairColor);
   avatar.style.setProperty('--skin-color', state.skinColor);
   avatar.style.setProperty('--lens-color', state.lensColor);
@@ -156,7 +167,10 @@ bindChoice('button[data-color]', 'hairColor', 'color');
 bindChoice('button[data-skin]', 'skinColor', 'skin');
 bindChoice('button[data-lens]', 'lensColor', 'lens');
 bindChoice('button[data-lashes]', 'lashes', 'lashes');
-bindChoice('button[data-beard]', 'beard', 'beard');
+bindChoice('button[data-beard]', 'beard', 'beard', () => {
+  state.beardX = 0;
+  state.beardY = 0;
+});
 bindChoice('button[data-brow]', 'brow', 'brow');
 bindChoice('button[data-blush]', 'blush', 'blush');
 bindChoice('button[data-lip]', 'lipColor', 'lip');
@@ -183,6 +197,60 @@ bindChoice('button[data-outfit-color]', 'outfitColor', 'outfitColor');
 bindChoice('button[data-pin-shape]', 'pinShape', 'pinShape');
 bindChoice('button[data-pin-color]', 'pinColor', 'pinColor');
 bindChoice('button[data-pin-position]', 'pinPosition', 'pinPosition');
+
+function setBeardPosition(x, y) {
+  state.beardX = Math.max(-48, Math.min(48, x));
+  state.beardY = Math.max(-54, Math.min(54, y));
+  paintBeardPosition();
+}
+
+let beardDrag = null;
+beard.addEventListener('pointerdown', (event) => {
+  if (state.gender !== 'male' || state.beard === 'none') return;
+  const bounds = beard.getBoundingClientRect();
+  beardDrag = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    offsetX: state.beardX,
+    offsetY: state.beardY,
+    scaleX: bounds.width / beard.offsetWidth || 1,
+    scaleY: bounds.height / beard.offsetHeight || 1
+  };
+  beard.setPointerCapture(event.pointerId);
+  beard.classList.add('is-dragging');
+  event.preventDefault();
+});
+
+beard.addEventListener('pointermove', (event) => {
+  if (!beardDrag || beardDrag.pointerId !== event.pointerId) return;
+  setBeardPosition(
+    beardDrag.offsetX + (event.clientX - beardDrag.startX) / beardDrag.scaleX,
+    beardDrag.offsetY + (event.clientY - beardDrag.startY) / beardDrag.scaleY
+  );
+});
+
+function finishBeardDrag(event) {
+  if (!beardDrag || beardDrag.pointerId !== event.pointerId) return;
+  beardDrag = null;
+  beard.classList.remove('is-dragging');
+}
+
+beard.addEventListener('pointerup', finishBeardDrag);
+beard.addEventListener('pointercancel', finishBeardDrag);
+beard.addEventListener('keydown', (event) => {
+  const step = event.shiftKey ? 10 : 2;
+  const offsets = {
+    ArrowLeft: [-step, 0],
+    ArrowRight: [step, 0],
+    ArrowUp: [0, -step],
+    ArrowDown: [0, step]
+  };
+  const offset = offsets[event.key];
+  if (state.gender !== 'male' || state.beard === 'none' || !offset) return;
+  event.preventDefault();
+  setBeardPosition(state.beardX + offset[0], state.beardY + offset[1]);
+});
 
 const choiceBindings = [
   ['button[data-hairstyle]', 'hairstyle', 'hairstyle'],
