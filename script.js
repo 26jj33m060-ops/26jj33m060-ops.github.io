@@ -21,7 +21,7 @@ const state = {
   blush: '#ef9a91',
   lipColor: '#c77883',
   outfit: 'dress',
-  outfitColor: '#df8f9b',
+  outfitColor: '#514652',
   pinShape: 'bow',
   pinColor: '#ec8296',
   pinPosition: 'top-right',
@@ -154,7 +154,14 @@ bindChoice('button[data-brow]', 'brow', 'brow');
 bindChoice('button[data-blush]', 'blush', 'blush');
 bindChoice('button[data-lip]', 'lipColor', 'lip');
 bindChoice('button[data-outfit]', 'outfit', 'outfit', (button) => {
-  const defaultColors = { 'm-uniform': '#5c756c', 'm-suit': '#2e3a54' };
+  const defaultColors = {
+    dress: '#514652',
+    jacket: '#f2eee8',
+    knit: '#8794c9',
+    party: '#e2b77f',
+    'm-uniform': '#5c756c',
+    'm-suit': '#2e3a54'
+  };
   if (!defaultColors[button.dataset.outfit]) return;
   state.outfitColor = defaultColors[button.dataset.outfit];
   const colors = [...document.querySelectorAll('button[data-outfit-color]')];
@@ -163,6 +170,7 @@ bindChoice('button[data-outfit]', 'outfit', 'outfit', (button) => {
     && (!color.dataset.genderOption || color.dataset.genderOption === state.gender)
   ));
   setPressed(colors, selectedColor);
+  document.querySelector('[data-custom-color="outfitColor"]').value = state.outfitColor;
 });
 bindChoice('button[data-outfit-color]', 'outfitColor', 'outfitColor');
 bindChoice('button[data-pin-shape]', 'pinShape', 'pinShape');
