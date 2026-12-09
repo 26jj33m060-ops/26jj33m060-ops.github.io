@@ -37,7 +37,7 @@ const maleDefaults = {
   bangs: 'm-curtain',
   hairColor: '#171416',
   lashes: 'm-none',
-  beard: 'none',
+  beard: 'hipster',
   beardX: 0,
   beardY: 0,
   brow: 'm-natural',
